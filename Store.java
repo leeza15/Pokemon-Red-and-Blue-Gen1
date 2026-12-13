@@ -17,12 +17,16 @@ public class Store{
         storedPokemon.add(pokemon);
     }
 
-    public static void getFirstPokemon() {
-        System.out.println(storedPokemon.get(0));
+    public static Pokemon getFirstPokemon() {
+        return storedPokemon.get(0);
+    }
+
+    public static Stats getCurrentStats() {
+        return storedPokemon.get(0).getStats();
     }
 }
 
-class Catch extends Store{
+class Catch {
     Pokemon pokemon;
     Random perRandom;
 
@@ -36,19 +40,13 @@ class Catch extends Store{
     }
 
     public boolean attempt() {
-        return perRandom.nextInt(100) < 50;
+        Random rand = new Random();
+        int perRandom = rand.nextInt(0, 101);
+            if(perRandom < 50){
+                return true;
+            } else{
+                return false;
+            }
+        }
     }
 
-    public boolean store(Pokemon poke) {
-        if(attempt()) {
-            Store.addPokemon(poke);
-            System.out.println("Pokemon caught!");
-            return true;
-        }
-        else {
-            System.out.println("Failed to catch pokemon, skill issue");
-        }
-
-        return false;
-    }
-}

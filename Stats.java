@@ -31,9 +31,12 @@ class Stats{
     public static int generateLevel(int index) {
         Random rand = new Random();
 
-        if (index <= 11) {
-            return rand.nextInt(1, 6);  // Levels 1-5
-        } 
+        // if (index == 11) {
+        //     return rand.nextInt(1, 6);  // Levels 1-5
+        // } 
+        if(index == 0){
+            return 5;
+        }
         else if (index <= 23) {
             return rand.nextInt(6, 11); // Levels 6-10
         } 
@@ -41,8 +44,6 @@ class Stats{
             return rand.nextInt(11, 16); // Levels 11-15
         }
     }
-
-    
 
     public int getHealth(){
         return health;
@@ -63,13 +64,26 @@ class Stats{
     // for fighting, we need to keep track of the current HP of the Pokemon
     private int currentHP = health;
     public boolean isFainted() {
-        return currentHP == 0;
+        return currentHP <= 0;
     }
 
     // shows current HP (mid-battle)
     public int getCurrentHP() 
     {
         return currentHP;
+    }
+
+    public void heal(){
+        currentHP += 10;
+    }
+    // records damage taken in battles
+    public void takeDamage(int dmg) {
+        currentHP = Math.max(0, currentHP-dmg);
+    }
+
+    // records when pokemon levels up
+    public void levelUp() {
+        baseLevel++;
     }
 
     @Override

@@ -8,13 +8,45 @@
 import java.util.Random;
 public class main {
     static Random rand = new Random();
+    static Pokedex pokedex = new Pokedex();
     public static void main(String[] args) {
-        generatePokemon();
+        generatePokemon(); // tree pulls from dex
         pickStarter chooseStarter = new pickStarter(null);
         Pokemon starterPokemon = chooseStarter.getStarterPokemon();
 
-        Options.Option();
+
+        // Pokemon enemyPokemon = Pokedex.generateWildEncounter();
+        // Options.Option(enemyPokemon);
+        // System.out.println(starterPokemon.getStats());
+
+        EncounterTree tree = Encounters.buildRoute1();
+
+        while (true) {
+            EncounterNode node = tree.getCurrentNode();
+            System.out.println(node.getDescription());
+
+            boolean won = Options.fight(node.getEnemy());
+
+            Stats mine = Store.getStores().get(0).getStats();
+            
+            if (Store.getStores().get(0).getStats().isFainted()) {
+                System.out.println("Your Pokemon fainted..");
+                break;
+            }
+            if (tree.isFinished()) {
+                System.out.println(won ? "Route cleared!" : "Your run ends here...");
+                break;
+            }
+            tree.forward(won);
+        }
+
+        // Options.Option(enemyPokemon);
       
+      
+
+        
+
+
 
         // System.out.println(starterPokemon.getStats());
     

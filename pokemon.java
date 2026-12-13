@@ -16,7 +16,8 @@ public class Pokemon {
         return stats;
    }
 
+   @Override
    public String toString(){
-        return name;
+     return name;
    }
 }

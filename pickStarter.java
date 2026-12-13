@@ -14,7 +14,7 @@ public class pickStarter {
         Scanner in = new Scanner(System.in);
 
         while(true){
-            System.out.println("Pick a starter Pokemon! (1-3)");
+            System.out.println("\nPick a starter Pokemon! (1-3)");
             System.out.print("1. Charmander" + "\n2. Squirtle" + "\n3. Bulbasaur ");
             if(in.hasNextInt()){
                 int choice = in.nextInt();
