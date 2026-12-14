@@ -1,9 +1,9 @@
 //general class for 1 pokemon
-public class pokemon {
+public class Pokemon {
     String name;
      Stats stats; 
 
-   public pokemon(String name, Stats stats){
+   public Pokemon(String name, Stats stats){
         this.name = name;
         this.stats = stats;
    }

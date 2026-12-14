@@ -6,7 +6,7 @@ import java.util.Set;
 
 record pokemonData(int level, boolean canEvolve){}
 public class Store{
-    static ArrayList<Pokemon> storedPokemon = new ArrayList<>(); 
+    static ArrayList<Pokemon> storedPokemon = new ArrayList<>();
     
 
     public static ArrayList<Pokemon> getStores(){
@@ -40,16 +40,12 @@ class Catch {
     }
 
     public boolean attempt() {
-
-        int roll = perRandom.nextInt(0, 100);
-        return roll < 50;
-
-        // Random rand = new Random();
-        // int perRandom = rand.nextInt(0, 101);
-        //     if(perRandom < 50){
-        //         return true;
-        //     } else{
-        //         return false;
-        //     }
+        Random rand = new Random();
+        int perRandom = rand.nextInt(0, 101);
+            if(perRandom < 50){
+                return true;
+            } else{
+                return false;
         }
     }
+}

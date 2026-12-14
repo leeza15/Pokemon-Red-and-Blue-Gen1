@@ -17,7 +17,7 @@ public class mainTests {
     @Test
     public void doesEncounterhap(){
         for(int i = 0; i< 100;i++){
-            pokemon wild = Pokedex.generateWildEncounter();
+            Pokemon wild = Pokedex.generateWildEncounter();
             assertNotNull("An encounter should return a Pokemon", wild);
             assertTrue("The wild Pokemon should come from the Pokedex",Pokedex.getPokedex().contains(wild));
         }

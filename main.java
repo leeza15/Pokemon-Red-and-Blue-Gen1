@@ -12,33 +12,33 @@ public class main {
     public static void main(String[] args) {
         generatePokemon(); // tree pulls from dex
         pickStarter chooseStarter = new pickStarter(null);
-        pokemon starterPokemon = chooseStarter.getStarterPokemon();
+        Pokemon starterPokemon = chooseStarter.getStarterPokemon();
 
 
         // Pokemon enemyPokemon = Pokedex.generateWildEncounter();
         // Options.Option(enemyPokemon);
         // System.out.println(starterPokemon.getStats());
 
-        // EncounterTree tree = Encounters.buildRoute1();
+        EncounterTree tree = Encounters.buildRoute1();
 
-        // while (true) {
-        //     EncounterNode node = tree.getCurrentNode();
-        //     System.out.println(node.getDescription());
+        while (true) {
+            EncounterNode node = tree.getCurrentNode();
+            System.out.println(node.getDescription());
 
-        //     boolean won = Options.fight(node.getEnemy());
+            boolean won = Options.fight(node.getEnemy());
 
-        //     Stats mine = Store.getStores().get(0).getStats();
+            Stats mine = Store.getStores().get(0).getStats();
             
-        //     if (Store.getStores().get(0).getStats().isFainted()) {
-        //         System.out.println("Your Pokemon fainted..");
-        //         break;
-        //     }
-        //     if (tree.isFinished()) {
-        //         System.out.println(won ? "Route cleared!" : "Your run ends here...");
-        //         break;
-        //     }
-        //     tree.forward(won);
-        // }
+            if (Store.getStores().get(0).getStats().isFainted()) {
+                System.out.println("Your Pokemon fainted..");
+                break;
+            }
+            if (tree.isFinished()) {
+                System.out.println(won ? "Route cleared!" : "Your run ends here...");
+                break;
+            }
+            tree.forward(won);
+        }
 
         // Options.Option(enemyPokemon);
       
@@ -161,8 +161,8 @@ public class main {
     }
 }
 
-class Pokemon extends pokemon {
-    Pokemon(String name, Stats stats) {
-        super(name, stats);
-    }
-}
+// class Pokemon extends Pokemon {
+//     Pokemon(String name, Stats stats) {
+//         super(name, stats);
+//     }
+// }
