@@ -4,7 +4,7 @@ public class Evolutions {
 
     static final Map<String, Object[]> Evolve = new HashMap<>();
 
-    static{  
+    static{
             Evolve.put("Bulbasaur", new Object[]{"Ivysaur", 6});
             Evolve.put("Charmander", new Object[]{"Charmeleon", 6});
             Evolve.put("Squirtle", new Object[]{"Wartortle", 6});

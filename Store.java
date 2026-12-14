@@ -40,13 +40,16 @@ class Catch {
     }
 
     public boolean attempt() {
-        Random rand = new Random();
-        int perRandom = rand.nextInt(0, 101);
-            if(perRandom < 50){
-                return true;
-            } else{
-                return false;
-            }
+
+        int roll = perRandom.nextInt(0, 100);
+        return roll < 50;
+
+        // Random rand = new Random();
+        // int perRandom = rand.nextInt(0, 101);
+        //     if(perRandom < 50){
+        //         return true;
+        //     } else{
+        //         return false;
+        //     }
         }
     }
-
