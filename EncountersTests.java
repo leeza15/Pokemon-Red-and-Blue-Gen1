@@ -1,0 +1,50 @@
+import org.junit.Test;
+
+import static org.junit.Assert.*;
+
+import org.junit.Before;
+
+public class EncountersTests {
+    private EncounterTree encounters;
+
+    @Before
+    public void setup(){
+        if (Pokedex.getPokedex() == null || Pokedex.getPokedex().isEmpty()) {
+            main.generatePokemon();
+        }
+        encounters = Encounters.buildRoute1();
+
+    }
+
+    @Test
+    public void encounterWinning(){
+        EncounterNode win1 = encounters.getCurrentNode().getWinNode();
+        assertTrue(encounters.forward(true));
+
+        assertSame(win1, encounters.getCurrentNode());
+        assertFalse(encounters.isFinished());
+
+        EncounterNode winWin = win1.getWinNode();
+        assertTrue(encounters.forward(true));
+        assertSame(winWin, encounters.getCurrentNode());
+
+        assertTrue(encounters.isFinished());
+        assertFalse(encounters.forward(true));
+        assertSame(winWin, encounters.getCurrentNode());
+
+
+    }
+
+    @Test
+    public void ecounterLoosing(){
+        EncounterNode  lose1 = encounters.getCurrentNode();
+        assertTrue(encounters.forward(false));
+        assertSame(lose1, encounters.getCurrentNode());
+
+        assertTrue(encounters.isFinished());
+        assertFalse(encounters.forward(false));
+        assertSame(lose1, encounters.getCurrentNode());
+
+    }
+    
+}
