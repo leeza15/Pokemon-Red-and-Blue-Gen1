@@ -5,7 +5,7 @@ public class pickStarter {
     Pokemon starterPokemon;
 
     public pickStarter(Pokemon starterPokemon){
-        starterPokemon = starter(); 
+        starterPokemon = starter();
     }
 
 

@@ -3,7 +3,7 @@ import java.util.Random;
 
 record pokemonData(int level, boolean canEvolve){}
 public class Store{
-    static ArrayList<Pokemon> storedPokemon = new ArrayList<>(); 
+    static ArrayList<Pokemon> storedPokemon = new ArrayList<>();
     
 
     public static ArrayList<Pokemon> getStores(){
@@ -43,7 +43,6 @@ class Catch {
                 return true;
             } else{
                 return false;
-            }
         }
     }
-
+}
