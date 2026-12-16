@@ -1,9 +1,6 @@
 /* encounters made as a tree; depending on win or loss, go down a specific set of encounters.
  this is the NODE class for the tree. */
 
-import java.util.ArrayList;
-import java.util.Random;
-
 public class EncounterNode {
     // constructors: 
     private String encounterDescription;

@@ -37,12 +37,12 @@ class Catch {
     }
 
     public boolean attempt() {
-        Random rand = new Random();
-        int perRandom = rand.nextInt(0, 101);
-            if(perRandom < 50){
-                return true;
-            } else{
-                return false;
-        }
+         Random rand = new Random();
+         int perRandom = rand.nextInt(0, 101);
+         if(perRandom == 0 || perRandom < 50){
+             return true;
+         } else {
+             return false;
+         }
     }
 }
