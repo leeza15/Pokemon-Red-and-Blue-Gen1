@@ -65,25 +65,6 @@ public class Options {
         }
     }
 
-
-        
-        
-        //this class should let the player pick between 
-        // - Fighting (subtracting your current pokemon's attack from the opposing pokemon's health)
-        // - Switching (Switching to a new pokemon)
-        // - See Stats (view current pokemon's stats)
-        // - Flee (end game maybe save current data to a file)
-
-        // public static int fight() { // do after attack method is finished
-            // // our current pokemon attacks the enemy pokemon
-            // attack(playerPokemon, enemy);
-            // if (enemy.getStats().getHealth().isFainted()) return;
-
-            // // enemy's turn to attack our current pokemon
-            // attack(enemy, playerPokemon);
-        
-    
-
     public static boolean attack(Pokemon player, Pokemon enemy) { // False = Player Lost. True = Player won
         enemy.getStats().takeDamage(player.getStats().getAttack());
         System.out.println("Enemy Health Now: " + enemy.getStats().getCurrentHP());

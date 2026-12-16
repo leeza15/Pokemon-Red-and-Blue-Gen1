@@ -1,8 +1,5 @@
-import java.util.Map;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.Random;
-import java.util.Set;
 
 record pokemonData(int level, boolean canEvolve){}
 public class Store{
