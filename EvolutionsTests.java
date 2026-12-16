@@ -1,28 +1,27 @@
+import org.junit.Test;
+//import org.junit.Before;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
+
 public class EvolutionsTests {
-    private Evolutions testevol;
 
-    public EvolutionsTests() {
-        testevol = new Evolutions();
+
+    @Test
+    public void Evolvetest(){
+        Pokemon pidgey = new Pokemon("Pidgey", statsAtLevel(6));
+        assertEquals("pidgeot", Evolutions.checkEvolution(pidgey));
     }
 
-    public void Evolvetest() {
-        assertEquals("pidgeot", getEvolutionName(testevol));
+    @Test
+    public void pidgeyDoesNotEvolveBelowLevel6() {
+        Pokemon pidgey = new Pokemon("Pidgey", statsAtLevel(5));
+        assertSame(pidgey, Evolutions.checkEvolution(pidgey));
     }
 
-    private String getEvolutionName(Evolutions evolution) {
-        try {
-            java.lang.reflect.Field nameField = Evolutions.class.getDeclaredField("name");
-            nameField.setAccessible(true);
-            Object name = nameField.get(evolution);
-            return name == null ? null : name.toString();
-        } catch (ReflectiveOperationException e) {
-            throw new AssertionError("Evolution isnt recorded, try another one lol", e);
-        }
+    private Stats statsAtLevel(int level) {
+        // Build your stats object here with the given base level
+        throw new UnsupportedOperationException("fill this in");
     }
 
-    private void assertEquals(String expected, String actual) {
-        if (!expected.equals(actual)) {
-            throw new AssertionError("Expected " + expected + " but got " + actual);
-        }
-    }
+
 }
