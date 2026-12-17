@@ -36,8 +36,10 @@ public class EncountersTests {
     }
 
     @Test
-    public void ecounterLoosing(){
-        EncounterNode  lose1 = encounters.getCurrentNode();
+    public void ecounterLosing(){
+        EncounterNode  lose1 = encounters.getCurrentNode().getLoseNode();
+        assertFalse(encounters.isFinished());
+
         assertTrue(encounters.forward(false));
         assertSame(lose1, encounters.getCurrentNode());
 
@@ -45,6 +47,18 @@ public class EncountersTests {
         assertFalse(encounters.forward(false));
         assertSame(lose1, encounters.getCurrentNode());
 
+    }
+
+    @Test
+    public void encounterWinThenLose() {
+        EncounterNode win1 = encounters.getCurrentNode().getWinNode();
+        EncounterNode winLoss = win1.getLoseNode();
+
+        assertTrue(encounters.forward(true));
+        assertTrue(encounters.forward(false));
+        assertSame(winLoss, encounters.getCurrentNode());
+        assertTrue(encounters.isFinished());
+        assertFalse(encounters.forward(true));
     }
     
 }
