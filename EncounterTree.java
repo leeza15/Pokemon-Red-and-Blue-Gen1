@@ -1,8 +1,6 @@
 /* encounters made as a tree; depending on win or loss, go down a specific set of encounters. 
 this is the TREE class for the tree. */
 
-import java.util.*;
-
 public class EncounterTree {
     // constructors:
     private EncounterNode root;
