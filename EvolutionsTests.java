@@ -5,20 +5,19 @@ import org.junit.Test;
 public class EvolutionsTests {
 
     @Test
-    public void Evolvetest(){
+    public void pidgeyEvolvesAtLevel6() {
         Pokemon pidgey = new Pokemon("Pidgey", statsAtLevel(6));
-        assertEquals("pidgeot", Evolutions.checkEvolution(pidgey));
+        assertEquals("Pidgeotto", Evolutions.checkEvolution(pidgey).getName());
     }
 
     @Test
     public void pidgeyDoesNotEvolveBelowLevel6() {
         Pokemon pidgey = new Pokemon("Pidgey", statsAtLevel(5));
-        assertEquals("pidgey", Evolutions.checkEvolution(pidgey));
+        assertEquals("Pidgey", Evolutions.checkEvolution(pidgey).getName());
     }
 
     private Stats statsAtLevel(int level) {
-        Stats stats = new Stats();
-        return stats;
+        return new Stats(level, true );
     }
 
 
