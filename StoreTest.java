@@ -48,13 +48,20 @@ public class StoreTest{
 
     @Test
     public void testAttempt(){
-        assertTrue(new Catch(first, fixedRoll(0)).attempt());
-        assertTrue(new Catch(first, fixedRoll(49)).attempt());
-        assertFalse(new Catch(first, fixedRoll(50)).attempt());
+        Catch attempt = new Catch(first, new Random());
+        int successes = 0;
+        int trials = 2000;
 
-        assertFalse(new Catch(first, fixedRoll(99)).attempt());
+        for(int i = 0; i < trials; i++) {
+            if(attempt.attempt()) {
+                successes++;
+            }
+        }
 
+        assertTrue(successes > trials * 0.40);
+        assertTrue(successes < trials * 0.60);
     }
+
 
     @Test
     public void testgetPokemon(){

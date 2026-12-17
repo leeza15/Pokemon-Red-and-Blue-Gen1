@@ -1,59 +1,93 @@
+import org.junit.Before;
 import org.junit.Test;
-
 import static org.junit.Assert.*;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
-import org.junit.Before;
-
 public class EncounterTreeTest {
     private EncounterTree tree;
-    @Before 
-    public void setup(){
-        if (Pokedex.getPokedex() == null || Pokedex.getPokedex().isEmpty()) {
-            main.generatePokemon();
-        }
+    private EncounterNode root, winChild, loseChild, winWin;
 
+    @Before
+    public void setup() {
+        root = new EncounterNode("first fight", null);
+        winChild  = new EncounterNode("second fight (won first)", null);
+        loseChild = new EncounterNode("game over (lost first)", null);
+        winWin = new EncounterNode("victory", null);
+
+        root.setWinNode(winChild);
+        root.setLoseNode(loseChild);
+        winChild.setWinNode(winWin);
+
+        tree = new EncounterTree(root);
     }
 
     @Test
-    public void isFoward(){
-        EncounterNode next = tree.getCurrentNode().getWinNode();
-        assertNotNull("Route 1 should continue after the first win", next);
+    public void startsAtRoot() {
+        assertSame(root, tree.getCurrentNode());
+    }
 
+    @Test
+    public void forward() {
+        // win goes to win node
         assertTrue(tree.forward(true));
-        assertSame(next, tree.getCurrentNode());
+        assertSame(winChild, tree.getCurrentNode());
 
-        // Keep winning until there is nowhere left to go
-        while (tree.forward(true)) {
-        }
-        EncounterNode last = tree.getCurrentNode();
-        assertFalse(tree.forward(true));
-        assertSame(last, tree.getCurrentNode());
-    }
-
-    @Test
-    public void notFinished(){
-        assertFalse("New tree shouldnt be finished", tree.isFinished());
+        tree.reset();
         
+        // lose goes to lose node
+        assertTrue(tree.forward(false));
+        assertSame(loseChild, tree.getCurrentNode());
     }
 
     @Test
-    public void doPrintTree(){
-        PrintStream out = System.out;
+    public void forwardFalseAndStays() {
+        while (tree.forward(true)) { }
+        assertSame(winWin, tree.getCurrentNode());
+        assertFalse(tree.forward(true));
+        assertFalse(tree.forward(false));
+        assertSame(winWin, tree.getCurrentNode());
+    }
 
+    @Test
+    public void forwardMissingBranchFalse() {
+        tree.forward(true); // now at winChild
+        assertFalse(tree.forward(false)); // no lose node there
+        assertSame(winChild, tree.getCurrentNode());
+    }
+
+    @Test
+    public void notFinishedAtStart() {
+        assertFalse(tree.isFinished());
+    }
+
+    @Test
+    public void finishedAtLeaf() {
+        tree.forward(false);
+        assertTrue(tree.isFinished());
+    }
+
+    @Test
+    public void resetReturnsToRoot() {
+        tree.forward(true);
+        tree.reset();
+        assertSame(root, tree.getCurrentNode());
+    }
+
+    @Test
+    public void printTreeStartsWithRoot() {
+        PrintStream original = System.out;
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         System.setOut(new PrintStream(output));
         try {
             tree.printTree();
         } finally {
-            System.setOut(out);
+            System.setOut(original);
         }
-
-        String expected = "start!!: " + tree.getCurrentNode().getDescription();
-        assertTrue(output.toString().startsWith(expected));
+        String out = output.toString();
+        assertTrue(out.startsWith("start!!: first fight"));
+        assertTrue(out.contains("win: second fight (won first)"));
+        assertTrue(out.contains("lose: game over (lost first)"));
     }
-        
 }
-    

@@ -39,50 +39,6 @@ public class main {
             }
             tree.forward(won);
         }
-
-        // Options.Option(enemyPokemon);
-      
-      
-
-        
-
-
-
-        // System.out.println(starterPokemon.getStats());
-    
-      
-        
-        // //adds all the pokemon with randomized stats
-
-
-        // System.out.println(test2.getStores());
-        
-       
-
-      
-
-    //    for(int i = 0; i < 5; i++){
-    //         Pokemon wild = Pokedex.generateWildEncounter();
-    //         int index = Pokedex.getPokedex().indexOf(wild);
-    //         int level = Stats.generateLevel(index);
-    //         Stats newStats = new Stats(level, true);
-    //         Store.addPokemon(wild);
-    //          System.out.println(wild.getStats());
-    //     }
-
-       
-
-    //     Switching.switchPokemon();
-    //     System.out.println(Store.getStores());
-       
-       
-
-
-        // test3.switchPokemon();
-
-        // System.out.println(Store.getStores());
-
-        // System.out.println(pokedex);
     }
 
 
