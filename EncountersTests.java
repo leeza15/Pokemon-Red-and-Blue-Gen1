@@ -36,18 +36,16 @@ public class EncountersTests {
     }
 
     @Test
-    public void ecounterLosing(){
-        EncounterNode  lose1 = encounters.getCurrentNode().getLoseNode();
+    public void encounterLosing() {
+        EncounterNode lose1 = encounters.getCurrentNode().getLoseNode();
         assertFalse(encounters.isFinished());
 
         assertTrue(encounters.forward(false));
-
-        EncounterNode loseNode = encounters.getCurrentNode();
-        assertNotSame(lose1, loseNode);
+        assertSame(lose1, encounters.getCurrentNode());
 
         assertTrue(encounters.isFinished());
         assertFalse(encounters.forward(false));
-        assertSame(loseNode, encounters.getCurrentNode());
+        assertSame(lose1, encounters.getCurrentNode());
     }
 
     @Test
