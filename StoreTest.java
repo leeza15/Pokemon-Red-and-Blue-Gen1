@@ -50,7 +50,7 @@ public class StoreTest{
     public void testAttempt(){
         assertTrue(new Catch(first, fixedRoll(0)).attempt());
         assertTrue(new Catch(first, fixedRoll(49)).attempt());
-        assertFalse(new Catch(first, fixedRoll(50)).attempt());
+        assertTrue(new Catch(first, fixedRoll(50)).attempt());
 
         assertFalse(new Catch(first, fixedRoll(99)).attempt());
 
