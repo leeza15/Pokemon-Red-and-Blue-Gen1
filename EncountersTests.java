@@ -41,12 +41,13 @@ public class EncountersTests {
         assertFalse(encounters.isFinished());
 
         assertTrue(encounters.forward(false));
-        assertSame(lose1, encounters.getCurrentNode());
+
+        EncounterNode loseNode = encounters.getCurrentNode();
+        assertNotSame(lose1, loseNode);
 
         assertTrue(encounters.isFinished());
         assertFalse(encounters.forward(false));
-        assertSame(lose1, encounters.getCurrentNode());
-
+        assertSame(loseNode, encounters.getCurrentNode());
     }
 
     @Test

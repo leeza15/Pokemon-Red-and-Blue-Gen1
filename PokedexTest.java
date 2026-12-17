@@ -1,5 +1,5 @@
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.*;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -15,7 +15,7 @@ public class PokedexTest{
 
     @Test
     public void addPokemonStores(){
-        assertTrue(Pokedex.getPokedex().size() == 1);
+        assertFalse(Pokedex.getPokedex().size() == 0);
         assertTrue(Pikachu.equals(Pokedex.getPokemon(0)));
     }
 

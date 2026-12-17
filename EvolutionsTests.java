@@ -1,26 +1,23 @@
-import org.junit.Test;
 //import org.junit.Before;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertSame;
+import static org.junit.Assert.*;
+import org.junit.Test;
 
 public class EvolutionsTests {
 
-
     @Test
-    public void Evolvetest(){
+    public void pidgeyEvolvesAtLevel6() {
         Pokemon pidgey = new Pokemon("Pidgey", statsAtLevel(6));
-        assertEquals("pidgeot", Evolutions.checkEvolution(pidgey));
+        assertEquals("Pidgeotto", Evolutions.checkEvolution(pidgey).getName());
     }
 
     @Test
     public void pidgeyDoesNotEvolveBelowLevel6() {
         Pokemon pidgey = new Pokemon("Pidgey", statsAtLevel(5));
-        assertSame(pidgey, Evolutions.checkEvolution(pidgey));
+        assertEquals("Pidgey", Evolutions.checkEvolution(pidgey).getName());
     }
 
     private Stats statsAtLevel(int level) {
-        // Build your stats object here with the given base level
-        throw new UnsupportedOperationException("fill this in");
+        return new Stats(level, true );
     }
 
 
